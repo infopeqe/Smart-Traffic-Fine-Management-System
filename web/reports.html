@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports - Smart Traffic Fine System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadReports()">
+
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>Smart Traffic Fine Management System</h1>
+            <p>Traffic fines, vehicles and payments</p>
+        </div>
+        <div>
+            <span>Admin</span> | 
+            <a href="login.html" style="color: #ffcccc; font-size: 13px;">Logout</a>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Dashboard</a>
+        <a href="vehicles.html">Vehicles</a>
+        <a href="drivers.html">Drivers</a>
+        <a href="challans.html">Challans &amp; Fines</a>
+        <a href="payments.html">Payments</a>
+        <a href="reports.html" class="active">Reports</a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h2>Department Reports &amp; Analytics</h2>
+
+        <!-- Financial Summary Card -->
+        <div class="card">
+            <h3>Revenue Collection Summary</h3>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <p>Total Penalties Issued</p>
+                    <h3 id="rep_total">Rs. 3,500</h3>
+                </div>
+                <div class="stat-box green">
+                    <p>Amount Collected</p>
+                    <h3 id="rep_collected" style="color: #28a745;">Rs. 2,000</h3>
+                </div>
+                <div class="stat-box red">
+                    <p>Pending Dues</p>
+                    <h3 id="rep_pending" style="color: #dc3545;">Rs. 1,500</h3>
+                </div>
+                <div class="stat-box">
+                    <p>Recovery Rate</p>
+                    <h3 id="rep_rate" style="color: #003366;">57.1%</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Violation Breakdown Table -->
+        <div class="card">
+            <h3>Traffic Violations Breakdown</h3>
+            <table>
+                <tr>
+                    <th>Violation Category</th>
+                    <th>Standard Penalty</th>
+                    <th>Severity</th>
+                </tr>
+                <tr>
+                    <td><b>Overspeeding</b></td>
+                    <td>Rs. 1,000</td>
+                    <td><span class="badge badge-pending">High</span></td>
+                </tr>
+                <tr>
+                    <td><b>Red Light Jump</b></td>
+                    <td>Rs. 1,000</td>
+                    <td><span class="badge badge-pending">High</span></td>
+                </tr>
+                <tr>
+                    <td><b>No Helmet</b></td>
+                    <td>Rs. 500</td>
+                    <td><span class="badge badge-info">Medium</span></td>
+                </tr>
+                <tr>
+                    <td><b>No Seat Belt</b></td>
+                    <td>Rs. 1,000</td>
+                    <td><span class="badge badge-info">Medium</span></td>
+                </tr>
+                <tr>
+                    <td><b>Wrong Parking</b></td>
+                    <td>Rs. 500</td>
+                    <td><span class="badge badge-paid">Low</span></td>
+                </tr>
+                <tr>
+                    <td><b>Drunk Driving</b></td>
+                    <td>Rs. 10,000</td>
+                    <td><span class="badge badge-pending">Critical</span></td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Smart Traffic Fine Management System &bull; 2026
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+
+</body>
+</html>

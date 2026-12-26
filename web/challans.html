@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Challans - Smart Traffic Fine System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadChallansTable()">
+
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>Smart Traffic Fine Management System</h1>
+            <p>Traffic fines, vehicles and payments</p>
+        </div>
+        <div>
+            <span>Admin</span> | 
+            <a href="login.html" style="color: #ffcccc; font-size: 13px;">Logout</a>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Dashboard</a>
+        <a href="vehicles.html">Vehicles</a>
+        <a href="drivers.html">Drivers</a>
+        <a href="challans.html" class="active">Challans &amp; Fines</a>
+        <a href="payments.html">Payments</a>
+        <a href="reports.html">Reports</a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h2>Challan &amp; Fine Management</h2>
+
+        <!-- Issue Challan Form -->
+        <div class="card">
+            <h3>Issue Traffic Challan</h3>
+            <form id="issue_challan_form" onsubmit="handleIssueChallan(event)">
+                <div class="row">
+                    <div class="col-1">
+                        <div class="form-group">
+                            <label>Vehicle Number:</label>
+                            <input type="text" id="c_veh_input" placeholder="e.g. XX00XX0000" required>
+                        </div>
+                    </div>
+                    <div class="col-1">
+                        <div class="form-group">
+                            <label>Driver / Offender Name:</label>
+                            <input type="text" id="c_driver_input" placeholder="e.g. Pepe" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-1">
+                        <div class="form-group">
+                            <label>Traffic Violation:</label>
+                            <select id="c_vio_input" onchange="var map={'No Helmet':500,'Overspeeding':1000,'Red Light Jump':1000,'No Seat Belt':1000,'Wrong Parking':500,'Drunk Driving':10000}; document.getElementById('c_amt_input').value = map[this.value] || 1000;">
+                                <option value="No Helmet">No Helmet (Rs. 500)</option>
+                                <option value="Overspeeding" selected>Overspeeding (Rs. 1,000)</option>
+                                <option value="Red Light Jump">Red Light Jump (Rs. 1,000)</option>
+                                <option value="No Seat Belt">No Seat Belt (Rs. 1,000)</option>
+                                <option value="Wrong Parking">Wrong Parking (Rs. 500)</option>
+                                <option value="Drunk Driving">Drunk Driving (Rs. 10,000)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-1">
+                        <div class="form-group">
+                            <label>Fine Amount (Rs.):</label>
+                            <input type="number" id="c_amt_input" value="1000" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-1">
+                        <div class="form-group">
+                            <label>Violation Date:</label>
+                            <input type="date" id="c_date_input" value="2026-11-15">
+                        </div>
+                    </div>
+                    <div class="col-1">
+                        <div class="form-group">
+                            <label>Status:</label>
+                            <select id="c_status_input">
+                                <option value="Pending" selected>Pending (Unpaid)</option>
+                                <option value="Paid">Paid</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-danger">+ Generate Challan Notice</button>
+            </form>
+        </div>
+
+        <!-- Issued Challans Table -->
+        <div class="card">
+            <h3>Issued Challans List</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Challan ID</th>
+                        <th>Vehicle No</th>
+                        <th>Driver Name</th>
+                        <th>Violation</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="challans_table_body">
+                    <!-- Populated dynamically via script.js -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Smart Traffic Fine Management System &bull; 2026
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+
+</body>
+</html>

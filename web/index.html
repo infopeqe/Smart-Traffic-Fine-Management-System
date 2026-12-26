@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Smart Traffic Fine System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadDashboard()">
+
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>Smart Traffic Fine Management System</h1>
+            <p>Traffic fines, vehicles and payments</p>
+        </div>
+        <div>
+            <span>Welcome, Admin</span> | 
+            <a href="login.html" style="color: #ffcccc; font-size: 13px;">Logout</a>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="vehicles.html">Vehicles</a>
+        <a href="drivers.html">Drivers</a>
+        <a href="challans.html">Challans &amp; Fines</a>
+        <a href="payments.html">Payments</a>
+        <a href="reports.html">Reports</a>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        <h2>System Overview Dashboard</h2>
+
+        <!-- Stat Summary Boxes -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <p>Registered Vehicles</p>
+                <h3 id="dash_veh_count">4</h3>
+            </div>
+            <div class="stat-box">
+                <p>Licensed Drivers</p>
+                <h3 id="dash_drv_count">4</h3>
+            </div>
+            <div class="stat-box">
+                <p>Total Challans</p>
+                <h3 id="dash_chl_count">4</h3>
+            </div>
+            <div class="stat-box green">
+                <p>Fines Collected</p>
+                <h3 id="dash_collected" style="color: #28a745;">Rs. 2,000</h3>
+            </div>
+            <div class="stat-box red">
+                <p>Pending Fines</p>
+                <h3 id="dash_pending" style="color: #dc3545;">Rs. 1,500</h3>
+            </div>
+        </div>
+
+        <!-- 2 Column Section -->
+        <div class="row">
+            
+            <div class="col-1">
+                <div class="card">
+                    <h3>Quick Operations</h3>
+                    <p><a href="challans.html" class="btn btn-danger btn-block">+ Issue New Challan</a></p>
+                    <p><a href="vehicles.html" class="btn btn-primary btn-block">+ Add Vehicle</a></p>
+                    <p><a href="drivers.html" class="btn btn-secondary btn-block">+ Register Driver</a></p>
+                    <p><a href="payments.html" class="btn btn-success btn-block">+ Pay Fine</a></p>
+                </div>
+            </div>
+
+            <div class="col-2">
+                <div class="card">
+                    <h3>Common Traffic Violations</h3>
+                    <table>
+                        <tr>
+                            <th>Violation</th>
+                            <th>Standard Fine</th>
+                            <th>Severity</th>
+                        </tr>
+                        <tr>
+                            <td>Overspeeding</td>
+                            <td>Rs. 1,000</td>
+                            <td><span class="badge badge-pending">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>No Helmet</td>
+                            <td>Rs. 500</td>
+                            <td><span class="badge badge-info">Medium</span></td>
+                        </tr>
+                        <tr>
+                            <td>Red Light Jump</td>
+                            <td>Rs. 1,000</td>
+                            <td><span class="badge badge-pending">High</span></td>
+                        </tr>
+                        <tr>
+                            <td>Wrong Parking</td>
+                            <td>Rs. 500</td>
+                            <td><span class="badge badge-paid">Low</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Recent Challans Table -->
+        <div class="card">
+            <h3>Recent Issued Challans</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Challan ID</th>
+                        <th>Vehicle No</th>
+                        <th>Driver Name</th>
+                        <th>Violation</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+                    </tr>
+                </thead>
+                <tbody id="dash_recent_table">
+                    <!-- Populated dynamically via script.js -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Smart Traffic Fine Management System &bull; 2026
+    </div>
+
+    <!-- Link to external simple JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>

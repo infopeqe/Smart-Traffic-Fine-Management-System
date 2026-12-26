@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vehicles - Smart Traffic Fine System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadVehiclesTable()">
+
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>Smart Traffic Fine Management System</h1>
+            <p>Traffic fines, vehicles and payments</p>
+        </div>
+        <div>
+            <span>Admin</span> | 
+            <a href="login.html" style="color: #ffcccc; font-size: 13px;">Logout</a>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Dashboard</a>
+        <a href="vehicles.html" class="active">Vehicles</a>
+        <a href="drivers.html">Drivers</a>
+        <a href="challans.html">Challans &amp; Fines</a>
+        <a href="payments.html">Payments</a>
+        <a href="reports.html">Reports</a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h2>Vehicle Management</h2>
+
+        <div class="row">
+            
+            <!-- Left Side: Add Vehicle Form -->
+            <div class="col-1">
+                <div class="card">
+                    <h3>Add New Vehicle</h3>
+                    <form id="add_vehicle_form" onsubmit="handleAddVehicle(event)">
+                        <div class="form-group">
+                            <label>Vehicle Number:</label>
+                            <input type="text" id="v_num_input" placeholder="e.g. XX00XX0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Owner Full Name:</label>
+                            <input type="text" id="v_owner_input" placeholder="e.g. Pepe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Vehicle Category:</label>
+                            <select id="v_type_input">
+                                <option value="Car">Car</option>
+                                <option value="Bike">Bike / Scooter</option>
+                                <option value="Truck">Truck</option>
+                                <option value="Bus">Bus</option>
+                                <option value="Auto">Auto Rickshaw</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">+ Save Vehicle</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side: Registered Vehicles Table -->
+            <div class="col-2">
+                <div class="card">
+                    <h3>Registered Vehicles List</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Vehicle Number</th>
+                                <th>Owner Name</th>
+                                <th>Type</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehicles_table_body">
+                            <!-- Populated dynamically via script.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Smart Traffic Fine Management System &bull; 2026
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+
+</body>
+</html>

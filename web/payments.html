@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payments - Smart Traffic Fine System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="loadPayments()">
+
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>Smart Traffic Fine Management System</h1>
+            <p>Traffic fines, vehicles and payments</p>
+        </div>
+        <div>
+            <span>Admin</span> | 
+            <a href="login.html" style="color: #ffcccc; font-size: 13px;">Logout</a>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="index.html">Dashboard</a>
+        <a href="vehicles.html">Vehicles</a>
+        <a href="drivers.html">Drivers</a>
+        <a href="challans.html">Challans &amp; Fines</a>
+        <a href="payments.html" class="active">Payments</a>
+        <a href="reports.html">Reports</a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h2>Traffic Fine Payment Portal</h2>
+
+        <div class="row">
+            
+            <!-- Left Side: Pay Fine Form -->
+            <div class="col-1">
+                <div class="card">
+                    <h3>Pay Pending Challan</h3>
+                    
+                    <div style="background-color: #f9f9f9; border: 1px solid #ddd; padding: 12px; margin-bottom: 15px; border-radius: 4px;">
+                        <p style="margin: 0 0 5px 0;"><b>Challan ID:</b> <span id="pay_disp_id">CH1001</span></p>
+                        <p style="margin: 0 0 5px 0;"><b>Vehicle:</b> <span id="pay_disp_veh">XX00XX0000</span></p>
+                        <p style="margin: 0 0 5px 0;"><b>Offender:</b> <span id="pay_disp_driver">Pepe</span></p>
+                        <p style="margin: 0 0 5px 0;"><b>Violation:</b> <span id="pay_disp_vio">No Helmet</span></p>
+                        <p style="margin: 5px 0 0 0; color: #dc3545; font-size: 16px;"><b id="pay_disp_amt">Fine Due: Rs. 500</b></p>
+                    </div>
+
+                    <!-- Payment Form -->
+                    <form id="confirm_payment_form" onsubmit="handleConfirmPayment(event)">
+                        <input type="hidden" id="pay_hidden_id" value="CH1001">
+                        
+                        <div class="form-group">
+                            <label>Payment Mode:</label>
+                            <select id="pay_mode_select">
+                                <option value="UPI">UPI / QR Code (GPay, Paytm)</option>
+                                <option value="Card">Debit / Credit Card</option>
+                                <option value="Cash">Cash (Traffic Counter)</option>
+                                <option value="NetBanking">Net Banking</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-block">Confirm Payment &amp; Settle Dues</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side: Payment History Table -->
+            <div class="col-2">
+                <div class="card">
+                    <h3>Payment Audit Log</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Receipt ID</th>
+                                <th>Challan ID</th>
+                                <th>Vehicle No</th>
+                                <th>Amount</th>
+                                <th>Mode</th>
+                                <th>Date</th>
+                                <th>Receipt</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payments_table_body">
+                            <!-- Populated dynamically via script.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Smart Traffic Fine Management System &bull; 2026
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,272 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f6f9;
+    color: #333333;
+}
+
+/* 2. Top Header */
+.header {
+    background-color: #003366;    /* Dark Blue Traffic Police Color */
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.header p {
+    margin: 3px 0 0 0;
+    font-size: 13px;
+    color: #d0e0ff;
+}
+
+/* 3. Navigation Bar */
+.navbar {
+    background-color: #002244;
+    padding: 10px 25px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    margin-right: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-block;
+    border-radius: 4px;
+}
+
+.navbar a:hover {
+    background-color: #0055a5;
+}
+
+.navbar a.active {
+    background-color: #0055a5;    /* Highlights current page */
+}
+
+/* 4. Page Content Container */
+.container {
+    max-width: 1050px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* 5. White Box / Card */
+.card {
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card h2, .card h3 {
+    margin-top: 0;
+    color: #003366;
+    border-bottom: 2px solid #eeeeee;
+    padding-bottom: 8px;
+}
+
+/* 6. Dashboard Stat Boxes */
+.stats-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.stat-box {
+    flex: 1;
+    min-width: 170px;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-left: 5px solid #003366;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.stat-box.green { border-left-color: #28a745; }
+.stat-box.red { border-left-color: #dc3545; }
+
+.stat-box p {
+    margin: 0;
+    font-size: 12px;
+    color: #666666;
+    text-transform: uppercase;
+}
+
+.stat-box h3 {
+    margin: 8px 0 0 0;
+    font-size: 22px;
+    color: #222222;
+}
+
+/* 7. Two Column Layout */
+.row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.col-1 {
+    flex: 1;
+    min-width: 280px;
+}
+
+.col-2 {
+    flex: 2;
+    min-width: 320px;
+}
+
+/* 8. Simple Forms */
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+/* 9. Buttons */
+.btn {
+    display: inline-block;
+    padding: 8px 15px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-primary { background-color: #003366; }
+.btn-primary:hover { background-color: #002244; }
+
+.btn-success { background-color: #28a745; }
+.btn-success:hover { background-color: #218838; }
+
+.btn-danger { background-color: #dc3545; }
+.btn-danger:hover { background-color: #c82333; }
+
+.btn-secondary { background-color: #6c757d; }
+.btn-secondary:hover { background-color: #5a6268; }
+
+.btn-block {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* 10. Simple Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+table th, table td {
+    border: 1px solid #dddddd;
+    padding: 9px 12px;
+    text-align: left;
+}
+
+table th {
+    background-color: #f2f2f2;
+    color: #333333;
+}
+
+table tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* 11. Status Badges */
+.badge {
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    color: white;
+}
+
+.badge-paid { background-color: #28a745; }       /* Green for Paid */
+.badge-pending { background-color: #dc3545; }    /* Red for Pending */
+.badge-info { background-color: #17a2b8; }
+
+/* 12. Login Box */
+.login-box {
+    max-width: 380px;
+    margin: 80px auto;
+    background: white;
+    border: 1px solid #dddddd;
+    padding: 30px;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-box h2 {
+    color: #003366;
+    margin-top: 0;
+}
+
+.demo-hint {
+    background-color: #e9ecef;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-top: 15px;
+    text-align: left;
+}
+
+/* 13. Printable Receipt */
+.receipt-box {
+    max-width: 550px;
+    margin: 20px auto;
+    background: white;
+    border: 2px solid #003366;
+    padding: 25px;
+    border-radius: 5px;
+}
+
+.stamp {
+    border: 2px dashed #28a745;
+    color: #28a745;
+    display: inline-block;
+    padding: 5px 12px;
+    font-weight: bold;
+    margin-top: 15px;
+    border-radius: 4px;
+}
+
+/* 14. Footer */
+.footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+    color: #777777;
+    margin-top: 30px;
+    border-top: 1px solid #dddddd;
+}
